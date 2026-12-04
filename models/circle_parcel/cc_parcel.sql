@@ -3,7 +3,7 @@ WITH nb_products_parcel AS (
         parcel_id,
         SUM(quantity) AS qty,
         COUNT(DISTINCT model_name) AS nb_model
-    FROM {{ ref("stg_cc_parcel_product") }}
+    FROM {{ ref("stg_cc_parcel_products") }}
     GROUP BY parcel_id
 )
 

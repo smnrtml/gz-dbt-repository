@@ -6,3 +6,21 @@ sources:
     tables:
       - name: raw_cc_parcel
       - name: raw_cc_parcel_product 
+
+models:
+  - name: stg_cc_parcel
+    columns:
+      - name: parcel_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_cc_parcel_products
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - parcel_id
+              - model_name
+        
+        
