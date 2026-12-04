@@ -48,3 +48,27 @@ select
 FROM {{ ref("stg_cc_parcel")}}
 LEFT JOIN nb_products_parcel
     USING(parcel_id)
+
+
+-----Ortalama teslim gün sayısını bulma
+-----Bu sorguda 4.15 çıktı
+
+/*
+
+WITH a AS (
+  SELECT 
+    PARSE_DATE('%B %d, %Y', date_purchase) AS date_purchase,
+    PARSE_DATE('%B %d, %Y', date_delivery) AS date_delivery
+  FROM `woven-howl-515808-h2.raw_data_circle.raw_cc_parcel`
+),
+
+b AS (
+  SELECT
+    DATE_DIFF(date_delivery, date_purchase, DAY) AS delivery_time
+  FROM a
+)
+
+SELECT
+  ROUND(AVG(delivery_time), 2) AS avg_delivery_time
+FROM b
+*/
