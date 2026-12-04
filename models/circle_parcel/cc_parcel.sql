@@ -1,3 +1,14 @@
+WITH nb_products_parcel AS (
+    SELECT
+        parcel_id,
+        SUM(quantity) AS qty,
+        COUNT(DISTINCT model_name) AS nb_model
+    FROM {{ ref("stg_cc_parcel_product") }}
+    GROUP BY parcel_id
+)
+
+
+
 select
     parcel_id,
     parcel_tracking,
@@ -27,13 +38,13 @@ select
         WHEN date_delivery IS NULL THEN NULL
         WHEN DATE_DIFF(date_delivery, date_purchase, DAY) > 5 THEN DATE_DIFF(date_delivery, date_purchase, DAY)
         ELSE 0
-    END AS delay
+    END AS delay,
 
 
-   -- AS qty,
-    --AS nb_model
+    qty,
+    nb_model
 
 
 FROM {{ ref("stg_cc_parcel")}}
-LEFT JOIN {{ ref("stg_cc_parcel_product")}}
+LEFT JOIN nb_products_parcel
     USING(parcel_id)
