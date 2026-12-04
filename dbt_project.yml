@@ -41,3 +41,9 @@ models:
       +schema: parcel_dbt_dev
       staging:
         +schema: staging
+    # Applies to all files under models/example/
+    #example:
+    mart:
+      +materialized: table
+      finance:
+        +schema: finance
