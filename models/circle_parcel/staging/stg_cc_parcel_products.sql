@@ -9,6 +9,7 @@ source as (
 renamed as (
 
     select
+        CONCAT(parcel_id, '-', model_mame) AS pk,
         parcel_id AS parcel_id,
         model_mame AS model_name,
         quantity AS quantity

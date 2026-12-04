@@ -16,11 +16,11 @@ models:
           - not_null
 
   - name: stg_cc_parcel_products
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - parcel_id
-              - model_name
+    columns:
+      - name: pk
+        tests:
+          - unique
+          - not_null
+
         
         
